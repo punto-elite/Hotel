@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Sendero del Sol - Inicio</title>
+    <style>
+        /* Variables de color */
+        :root {
+            --color-primary: #1a2f3b;
+            --color-secondary: #c5a880;
+            --color-text: #333333;
+            --color-bg-light: #f9f9f9;
+            --color-bg-dark: #f0f3f5;
+            --color-white: #ffffff;
+            --color-stars: #ffc107;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text);
+            line-height: 1.6;
+            background-color: var(--color-bg-light);
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navbar .logo h1 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--color-secondary);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Héroe / Presentación */
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-white);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: var(--color-white);
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #b0936d;
+        }
+
+        /* Secciones Comunes */
+        section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        /* Sección Habitaciones */
+        .rooms-section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            background-color: var(--color-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .room-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .room-info {
+            padding: 25px;
+        }
+
+        .room-price {
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .room-title {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .room-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+            height: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .room-features {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .room-features li {
+            background-color: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .btn-secondary {
+            display: block;
+            text-align: center;
+            border: 1px solid var(--color-secondary);
+            color: var(--color-secondary);
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-secondary);
+            color: var(--color-white);
+        }
+
+        /* Sección Reseñas */
+        .reviews-section {
+            background-color: var(--color-bg-dark);
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background-color: var(--color-white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .review-stars {
+            color: var(--color-stars);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: var(--color-primary);
+            font-size: 0.9rem;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Contacto */
+        .contact-section {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--color-secondary);
+        }
+
+        .contact-container p {
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111e26;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <h1>SENDERO DEL SOL</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#habitaciones">Habitaciones</a></li>
+                    <li><a href="#resenas">Reseñas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Héroe -->
+    <section class="hero" id="inicio">
+        <h2>Un espacio para desconectar</h2>
+        <p>Disfruta de una estancia confortable con todos los servicios necesarios en una ubicación privilegiada.</p>
+        <a href="#habitaciones" class="btn-primary">Ver Habitaciones</a>
+    </section>
+
+    <!-- Sección Habitaciones -->
+    <section class="rooms-section" id="habitaciones">
+        <h2 class="section-title">Nuestras Habitaciones</h2>
+        <p class="section-subtitle">Elige la opción que mejor se adapte a tus necesidades de viaje</p>
+        
+        <div class="rooms-grid">
+            
+            <!-- Habitación 1 -->
+            <div class="room-card">
+                <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="room-info">
+                    <div class="room-price">Desde $75 / noche</div>
+                    <h3 class="room-title">Individual Estándar</h3>
+                    <p class="room-description">Un espacio acogedor e individual, ideal para viajeros de negocios o estancias cortas.</p>
+                    <ul class="room-features">
+                        <li>1 Cama Individual</li>
+                        <li>Wi-Fi Gratis</li>
+                        <li>Escritorio</li>
+                        <li>A/C</li>
+                    </ul>
+                    <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20obtener%20más%20información%20y%20reservar%20la%20Habitación%20Individual%20Estándar." target="_blank" class="btn-secondary">Reservar por WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Habitación 2 -->
+            <div class="room-card">
+                <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="room-info">
+                    <div class="room-price">Desde $110 / noche</div>
+                    <h3 class="room-title">Doble Deluxe</h3>
+                    <p class="room-description">Habitación espaciosa equipada con cama de matrimonio, ideal para parejas.</p>
+                    <ul class="room-features">
+                        <li>1 Cama Queen</li>
+                        <li>Wi-Fi Gratis</li>
+                        <li>Minibar</li>
+                        <li>Vistas al jardín</li>
+                    </ul>
+                    <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20obtener%20más%20información%20y%20reservar%20la%20Habitación%20Doble%20Deluxe." target="_blank" class="btn-secondary">Reservar por WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Habitación 3 -->
+            <div class="room-card">
+                <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="room-info">
+                    <div class="room-price">Desde $150 / noche</div>
+                    <h3 class="room-title">Familiar Superior</h3>
+                    <p class="room-description">Diseñada para familias, cuenta con áreas separadas y comodidades adicionales.</p>
+                    <ul class="room-features">
+                        <li>2 Camas Dobles</li>
+                        <li>Wi-Fi Gratis</li>
+                        <li>Smart TV</li>
+                        <li>Terraza pequeña</li>
+                    </ul>
+                    <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20obtener%20más%20información%20y%20reservar%20la%20Habitación%20Familiar%20Superior." target="_blank" class="btn-secondary">Reservar por WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Habitación 4 -->
+            <div class="room-card">
+                <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="room-info">
+                    <div class="room-price">Desde $220 / noche</div>
+                    <h3 class="room-title">Suite Ejecutiva</h3>
+                    <p class="room-description">Nuestra opción más amplia, que incluye zona de estar independiente y servicios de lujo.</p>
+                    <ul class="room-features">
+                        <li>1 Cama King</li>
+                        <li>Sala de estar</li>
+                        <li>Bañera de hidromasaje</li>
+                        <li>Cafetera Express</li>
+                    </ul>
+                    <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20obtener%20más%20información%20y%20reservar%20la%20Suite%20Ejecutiva." target="_blank" class="btn-secondary">Reservar por WhatsApp</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección Reseñas -->
+    <section class="reviews-section" id="resenas">
+        <div class="reviews-container">
+            <h2 class="section-title">Lo que dicen nuestros huéspedes</h2>
+            <p class="section-subtitle">Opiniones reales sobre su experiencia en el hotel</p>
+            
+            <div class="reviews-grid">
+                
+                <!-- Reseña 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"La atención del personal fue excelente desde nuestra llegada. La habitación doble estaba limpia y las vistas al jardín eran preciosas. Sin duda volveremos."</p>
+                    </div>
+                    <div>
+                        <p class="review-author">Marta Gómez</p>
+                        <p class="review-date">Hace 1 semana</p>
+                    </div>
+                </div>
+
+                <!-- Reseña 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Reservé la Suite Ejecutiva para celebrar nuestro aniversario y superó las expectativas. El jacuzzi privado y el servicio a la habitación fueron de primer nivel."</p>
+                    </div>
+                    <div>
+                        <p class="review-author">Carlos Mendoza</p>
+                        <p class="review-date">Hace 2 semanas</p>
+                    </div>
+                </div>
+
+                <!-- Reseña 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">★★★★☆</div>
+                        <p class="review-text">"La habitación familiar es perfecta si viajas con niños pequeños. Muy cómoda y espaciosa. La conexión a internet funcionó muy bien para trabajar."</p>
+                    </div>
+                    <div>
+                        <p class="review-author">Laura y Andrés</p>
+                        <p class="review-date">Hace 1 mes</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section class="contact-section" id="contacto">
+        <div class="contact-container">
+            <h3>¿Listo para tu estancia?</h3>
+            <p>Ponte en contacto con nuestro equipo de atención para consultar disponibilidad y realizar reservas directas.</p>
+            <p><strong>Teléfono / WhatsApp:</strong> +34 123 456 7890 | <strong>Email:</strong> reservas@senderodelsol.com</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Hotel Sendero del Sol. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
